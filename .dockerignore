@@ -1,0 +1,11 @@
+.git
+.gitignore
+README.md
+.env
+.env.example
+docker-compose.yml
+Makefile
+k8s/
+bin/
+*.md
+.DS_Store
