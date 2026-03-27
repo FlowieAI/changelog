@@ -11,12 +11,12 @@ CREATE TABLE IF NOT EXISTS changelogs (
 -- Create changelog_seen table (junction table for many-to-many relationship)
 CREATE TABLE IF NOT EXISTS changelog_seen (
     changelog_id UUID NOT NULL REFERENCES changelogs(id) ON DELETE CASCADE,
-    user_uuid UUID NOT NULL,
+    user_id UUID NOT NULL,
     seen_at TIMESTAMP NOT NULL DEFAULT NOW(),
-    PRIMARY KEY (changelog_id, user_uuid)
+    PRIMARY KEY (changelog_id, user_id)
 );
 
 -- Create indexes for better query performance
 CREATE INDEX IF NOT EXISTS idx_changelogs_created_at ON changelogs(created_at DESC);
-CREATE INDEX IF NOT EXISTS idx_changelog_seen_user_uuid ON changelog_seen(user_uuid);
+CREATE INDEX IF NOT EXISTS idx_changelog_seen_user_id ON changelog_seen(user_id);
 CREATE INDEX IF NOT EXISTS idx_changelog_seen_seen_at ON changelog_seen(seen_at DESC);
